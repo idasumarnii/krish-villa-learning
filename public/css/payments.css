@@ -1,0 +1,1706 @@
+/* =========================================
+   PAYMENT MANAGEMENT
+========================================= */
+
+/* Buttons */
+
+.py-primary-btn,
+.py-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.py-primary-btn {
+    background: var(--olive);
+    border: 1px solid var(--olive);
+    color: #ffffff;
+}
+
+.py-primary-btn:hover {
+    background: var(--olive-dark);
+}
+
+.py-secondary-btn {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--olive);
+}
+
+.py-secondary-btn:hover {
+    background: #eef0e9;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.py-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.py-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.py-stat-card > div:last-child {
+    min-width: 0;
+}
+
+.py-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #eef0e9;
+    color: var(--olive);
+    border-radius: 9px;
+}
+
+.py-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.py-icon-green {
+    background: #eaf1e5;
+    color: #64835a;
+}
+
+.py-icon-gold {
+    background: #f5efe3;
+    color: #a68a50;
+}
+
+.py-stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.py-stat-card h2 {
+    margin: 8px 0;
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--olive);
+}
+
+.py-stat-card h2.py-stat-amount {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+}
+
+.py-stat-card small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   PAYMENT RECORDS PANEL
+========================================= */
+
+.py-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.py-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px;
+}
+
+.py-panel-heading h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+.py-panel-heading p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.py-result-count {
+    padding: 7px 12px;
+    background: #eef0e9;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--olive);
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.py-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 25px 25px;
+}
+
+.py-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 220px;
+    max-width: 420px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+.py-search svg {
+    color: var(--sage);
+    flex-shrink: 0;
+}
+
+.py-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+}
+
+.py-search input::placeholder {
+    color: #a1a39c;
+}
+
+.py-search:focus-within {
+    border-color: var(--sage);
+}
+
+.py-select {
+    min-width: 135px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #ffffff;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    cursor: pointer;
+}
+
+.py-select:focus {
+    border-color: var(--sage);
+}
+
+/* =========================================
+   PAYMENT TABLE
+========================================= */
+
+.py-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9bfb1 #f4f5f0;
+}
+
+.py-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+}
+
+.py-table thead {
+    background: #f6f7f3;
+}
+
+.py-table th {
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.py-table td {
+    padding: 20px 18px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid #eeefe9;
+    vertical-align: middle;
+}
+
+.py-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+/* Guest Information */
+
+.py-guest {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.py-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #eef0e9;
+    color: var(--olive);
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.py-guest-name,
+.py-room-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-booking-code {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.py-booking-code:hover {
+    color: var(--olive);
+    text-decoration: underline;
+}
+
+.py-subtext {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Cancelled Reservation */
+
+.py-cancelled-label {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #fbeaea;
+    color: #a94c4c;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Payment Method */
+
+.py-method {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.py-method svg {
+    width: 17px;
+    height: 17px;
+    color: var(--sage);
+    flex-shrink: 0;
+}
+
+/* Payment Amount */
+
+.py-amount {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+    white-space: nowrap;
+}
+
+.py-date {
+    font-size: 12px;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+/* =========================================
+   PAYMENT STATUS
+========================================= */
+
+.py-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.py-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.py-status-paid {
+    background: #eaf1e5;
+    color: #527047;
+}
+
+.py-status-unpaid {
+    background: #f5efe3;
+    color: #96752e;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.py-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.py-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--olive);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.py-action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.py-action-btn:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: #ffffff;
+}
+
+.py-action-disabled,
+.py-action-disabled:hover {
+    background: #f5f5f2;
+    border-color: var(--border);
+    color: #a1a39c;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.py-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 25px;
+}
+
+.py-pagination p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.py-pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.py-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--olive);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.py-page-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.py-page-btn:hover {
+    background: #eef0e9;
+}
+
+.py-page-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.py-page-number {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.py-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 65px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.py-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 20px;
+    background: #eef0e9;
+    border-radius: 50%;
+    color: var(--sage);
+}
+
+.py-empty-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.py-empty h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--olive);
+}
+
+.py-empty p {
+    max-width: 350px;
+    margin: 0 0 22px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* =========================================
+   PAYMENT INFORMATION
+========================================= */
+
+.py-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 22px;
+    background: #eef0e9;
+    border: 1px solid #e2e6db;
+    border-radius: 9px;
+}
+
+.py-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #e1e6da;
+    border-radius: 8px;
+    color: var(--olive);
+}
+
+.py-information h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-information p {
+    margin: 5px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.py-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 15px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.py-alert-success {
+    background: #eaf1e5;
+    border: 1px solid #d6e5cd;
+    color: #527047;
+}
+
+.py-alert-error {
+    background: #fbeaea;
+    border: 1px solid #efcccc;
+    color: #a94c4c;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1450px) {
+
+    .py-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .py-stats-grid {
+        gap: 14px;
+    }
+
+    .py-stat-card {
+        padding: 18px;
+    }
+
+    .py-search {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .py-panel-heading {
+        padding: 20px;
+    }
+
+    .py-filter-form {
+        padding: 0 20px 20px;
+    }
+
+    .py-pagination {
+        padding: 20px;
+    }
+
+    .py-information {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .py-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .py-search {
+        min-width: 0;
+    }
+
+    .py-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .py-filter-form .py-primary-btn,
+    .py-filter-form .py-secondary-btn {
+        flex: 1;
+    }
+
+    .py-pagination {
+        justify-content: center;
+    }
+
+}
+
+/* =========================================
+   PAYMENT DETAILS
+========================================= */
+
+.py-detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Payment Summary Cards */
+
+.py-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.py-detail-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.py-detail-stat > div:last-child {
+    min-width: 0;
+}
+
+.py-detail-stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.py-detail-stat h2 {
+    margin: 10px 0 0;
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--olive);
+    overflow-wrap: anywhere;
+}
+
+.py-detail-stat small {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Detail Layout */
+
+.py-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.py-detail-section {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.py-detail-full {
+    grid-column: 1 / -1;
+}
+
+.py-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.py-detail-heading h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+.py-detail-heading p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Information Fields */
+
+.py-detail-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 20px;
+}
+
+.py-detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.py-detail-field > span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.py-detail-field strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.py-detail-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.py-detail-link:hover {
+    text-decoration: underline;
+}
+
+.py-detail-method {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.py-detail-method svg {
+    color: var(--sage);
+}
+
+/* Payment Breakdown */
+
+.py-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eeefe9;
+}
+
+.py-summary-row span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.py-summary-row strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+    text-align: right;
+}
+
+.py-summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    margin-top: 20px;
+    background: #eef0e9;
+    border-radius: 8px;
+}
+
+.py-summary-total span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-summary-total h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+/* Payment Notes */
+
+.py-notes {
+    min-height: 70px;
+    padding: 18px;
+    background: #f6f7f3;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+.py-detail-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.py-detail-footer svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Responsive Payment Details */
+
+@media (max-width: 1200px) {
+
+    .py-detail-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .py-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .py-detail-fields {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .py-detail-section {
+        padding: 20px;
+    }
+
+    .py-detail-stat {
+        padding: 20px;
+    }
+
+    .py-detail-actions {
+        width: 100%;
+    }
+
+    .py-detail-actions a {
+        flex: 1;
+    }
+
+}
+
+/* =========================================
+   EDIT PAYMENT
+========================================= */
+
+.py-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.py-form-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.py-form-sidebar {
+    position: sticky;
+    top: 90px;
+}
+
+/* Form Fields */
+
+.py-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.py-field > label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-field input:not([type="radio"]),
+.py-field select,
+.py-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.py-field input:focus,
+.py-field select:focus,
+.py-field textarea:focus {
+    border-color: var(--sage);
+}
+
+.py-field input:disabled {
+    background: #f4f5f1;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.py-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.py-field > small {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* Payment Method Options */
+
+.py-option-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.py-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.py-option input {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    accent-color: var(--olive);
+}
+
+.py-option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 155px;
+    padding: 22px 15px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.py-option-content svg {
+    width: 29px;
+    height: 29px;
+    color: var(--sage);
+}
+
+.py-option-content strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-option-content small {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.py-option input:checked + .py-option-content {
+    background: #eef0e9;
+    border-color: var(--sage);
+}
+
+.py-option input:focus-visible + .py-option-content {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+}
+
+.py-option:hover .py-option-content {
+    border-color: var(--sage);
+}
+
+/* Manual Verification Note */
+
+.py-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #eef0e9;
+    border-radius: 7px;
+    color: var(--olive);
+}
+
+.py-form-note svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.py-form-note p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Form Actions */
+
+.py-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.py-form-actions button,
+.py-form-actions a {
+    width: 100%;
+}
+
+.py-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.py-alert-error ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+/* Responsive Edit Payment */
+
+@media (max-width: 1200px) {
+
+    .py-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .py-form-sidebar {
+        position: static;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .py-option-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .py-option-content {
+        min-height: 125px;
+    }
+
+}
+
+/* ========================================
+   PARTIAL PAYMENT MANAGEMENT
+======================================== */
+
+/* Payment statistics */
+
+.py-stats-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.py-stat-card {
+    min-width: 0;
+}
+
+.py-stat-amount {
+    font-size: clamp(16px, 1.2vw, 23px);
+    overflow-wrap: anywhere;
+}
+
+/* Payment table */
+
+.py-table {
+    min-width: 1250px;
+}
+
+/* Partially paid status */
+
+.py-status-partially_paid {
+    background: #F5EDDC;
+    color: #92703A;
+    white-space: nowrap;
+}
+
+.py-status-partially_paid .py-status-dot {
+    background: #B49A72;
+}
+
+/* Payment progress */
+
+.py-payment-progress {
+    min-width: 110px;
+    max-width: 155px;
+    margin-top: 9px;
+}
+
+.py-progress-track {
+    width: 100%;
+    height: 5px;
+    background: #E9E9E1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.py-progress-fill {
+    height: 100%;
+    background: #B49A72;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.py-progress-complete {
+    background: #63775A;
+}
+
+.py-progress-label {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Remaining balance */
+
+.py-balance-due {
+    color: #92703A;
+    white-space: nowrap;
+}
+
+.py-balance-complete {
+    color: #63775A;
+    white-space: nowrap;
+}
+
+/* Responsive statistics */
+
+@media (max-width: 1600px) {
+
+    .py-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .py-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .py-stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .py-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .py-stat-card:last-child {
+        grid-column: auto;
+    }
+
+}
+
+/* ========================================
+   PAYMENT DETAILS & TRANSACTION HISTORY
+======================================== */
+
+/* Payment progress section */
+
+.py-progress-section {
+    margin-bottom: 24px;
+}
+
+.py-progress-header,
+.py-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.py-progress-header .py-detail-heading,
+.py-history-header .py-detail-heading {
+    margin-bottom: 0;
+}
+
+.py-detail-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E9E9E1;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+.py-progress-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.py-progress-caption strong {
+    font-weight: 500;
+    color: var(--olive);
+}
+
+/* Payment history */
+
+.py-history-list {
+    margin-top: 25px;
+}
+
+.py-history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.py-history-item:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.py-history-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #F0F2EB;
+    color: var(--olive);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.py-history-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.py-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.py-history-content > strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.py-history-reference {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.py-history-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.py-history-date svg {
+    width: 14px;
+    height: 14px;
+}
+
+.py-history-notes {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 10px;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.py-history-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.py-history-amount > strong {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--olive);
+    white-space: nowrap;
+}
+
+/* Transaction total */
+
+.py-history-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+    margin-top: 22px;
+    border-radius: 10px;
+    background: #F3F4ED;
+}
+
+.py-history-total strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.py-history-total small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.py-history-total h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+/* Empty payment history */
+
+.py-history-empty {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.py-history-empty .py-empty-icon {
+    margin: 0 auto 18px;
+}
+
+.py-history-empty h3 {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--olive);
+    margin-bottom: 8px;
+}
+
+.py-history-empty p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.py-history-empty .py-primary-btn {
+    display: inline-flex;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .py-progress-caption {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .py-history-item {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .py-history-amount {
+        width: 100%;
+        padding-left: 60px;
+        align-items: flex-start;
+    }
+
+    .py-history-total {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .py-history-total h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .py-history-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .py-history-amount {
+        padding-left: 52px;
+    }
+
+    .py-history-amount > strong {
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   RECORD PAYMENT FORM
+======================================== */
+
+/* Payment amount input */
+
+.py-amount-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.py-amount-input > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 18px;
+    background: #F3F4ED;
+    color: var(--olive);
+    font-size: 13px;
+    font-weight: 500;
+    border-right: 1px solid var(--border);
+    align-self: stretch;
+}
+
+.py-amount-input input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--dark);
+    outline: none;
+}
+
+.py-amount-input input:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.py-amount-input:focus-within {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(133, 139, 118, 0.12);
+}
+
+/* Quick payment buttons */
+
+.py-quick-amounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.py-quick-btn {
+    padding: 9px 17px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: var(--olive);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.py-quick-btn:hover {
+    background: #F0F2EB;
+    border-color: var(--sage);
+}
+
+.py-quick-full {
+    background: #F0F2EB;
+    border-color: #D7DDCE;
+}
+
+.py-quick-full:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: #FFFFFF;
+}
+
+/* Amount validation */
+
+.py-amount-error {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    background: #FBEDED;
+    color: #A45353;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.py-amount-error[hidden] {
+    display: none;
+}
+
+/* Payment status preview */
+
+.py-preview-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Payment progress preview */
+
+.py-preview-progress {
+    margin-bottom: 22px;
+}
+
+.py-preview-progress .py-detail-progress-track {
+    height: 7px;
+    margin-top: 15px;
+}
+
+.py-preview-progress small {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Disabled submit button */
+
+.py-primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .py-quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .py-quick-btn {
+        width: 100%;
+    }
+
+    .py-preview-status {
+        flex-wrap: wrap;
+    }
+
+}

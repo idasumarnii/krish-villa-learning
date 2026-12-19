@@ -1,0 +1,778 @@
+/* ===================================
+   VILLA PROFILE
+=================================== */
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ===================================
+   VILLA COVER
+=================================== */
+
+.villa-cover {
+    position: relative;
+    height: 340px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--olive);
+}
+
+.villa-cover-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.villa-cover-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 30, 20, 0.02) 10%,
+        rgba(20, 30, 20, 0.15) 40%,
+        rgba(20, 30, 20, 0.85) 100%
+    );
+}
+
+.cover-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cover-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #E8D9BE;
+    margin-bottom: 8px;
+}
+
+.cover-information h2 {
+    font-family: var(--font-heading);
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+
+.cover-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #E8E8E0;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.cover-location svg {
+    width: 16px;
+    height: 16px;
+    color: #D9C5A3;
+}
+
+.change-cover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.change-cover:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.change-cover svg {
+    width: 17px;
+    height: 17px;
+}
+
+.cover-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.cover-content:focus-within .change-cover {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.cover-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: -12px;
+    padding: 0 3px;
+    overflow-wrap: anywhere;
+}
+
+.cover-note svg {
+    width: 15px;
+    height: 15px;
+    color: var(--sage);
+}
+
+/* ===================================
+   PROFILE SECTIONS
+=================================== */
+
+.profile-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(53, 67, 50, 0.025);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEF1EA;
+    color: var(--olive);
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.section-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ===================================
+   FORM FIELDS
+=================================== */
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.form-group label span {
+    color: #A66C57;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FCFCF9;
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.form-group input {
+    min-height: 46px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999D94;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(133, 139, 118, 0.12);
+    background: var(--white);
+}
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 4px 0 15px;
+}
+
+.profile-save,
+.profile-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 23px;
+    min-height: 45px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-save {
+    border: 1px solid var(--olive);
+    background: var(--olive);
+    color: var(--white);
+}
+
+.profile-save:hover {
+    background: var(--olive-dark);
+}
+
+.profile-cancel {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--muted);
+}
+
+.profile-cancel:hover {
+    background: #EEF1EA;
+}
+
+/* ===================================
+   NOTIFICATIONS
+=================================== */
+
+.profile-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.success-alert {
+    background: #E9F0E5;
+    border: 1px solid #CFDDC8;
+    color: #3C6035;
+}
+
+.error-alert {
+    background: #FBEFEA;
+    border: 1px solid #EBD2C8;
+    color: #9B4938;
+}
+
+.error-alert ul {
+    margin: 8px 0 0 18px;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 768px) {
+
+    .villa-cover {
+        height: 300px;
+    }
+
+    .cover-content {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .cover-information h2 {
+        font-size: 36px;
+    }
+
+    .change-cover {
+        padding: 10px 14px;
+    }
+
+    .profile-section {
+        padding: 20px;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .profile-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-save,
+    .profile-cancel {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   BANK ACCOUNT INFORMATION
+========================================= */
+
+.bank-information-note {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #f8f6ef;
+    border: 1px solid #e8e2d6;
+    border-radius: 8px;
+}
+
+.bank-information-note svg {
+    width: 19px;
+    height: 19px;
+    color: #b49a72;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.bank-information-note p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #73796f;
+}
+
+/* =========================================
+   GOOGLE MAPS EMBED FIELD
+========================================= */
+
+.maps-field-note {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #858B76;
+}
+
+#maps_embed_url {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   ABOUT US INFORMATION
+========================================= */
+
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FCFCF9;
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.form-group select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(133, 139, 118, 0.12);
+    background: var(--white);
+}
+
+.about-field-note {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.about-image-preview {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: 280px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #F4F5F0;
+}
+
+.about-image-preview img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    color: var(--muted);
+}
+
+.about-image-placeholder svg {
+    width: 36px;
+    height: 36px;
+    color: var(--sage);
+    margin-bottom: 4px;
+}
+
+.about-image-placeholder span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.about-image-placeholder small {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.about-image-preview [hidden] {
+    display: none !important;
+}
+
+/* About Us Responsive */
+
+@media (max-width: 768px) {
+
+    .about-image-preview {
+        max-width: 100%;
+        height: 220px;
+    }
+
+}
+
+/* =========================================
+   VILLA PHOTOS MANAGEMENT
+========================================= */
+
+.vp-gallery-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.vp-gallery-counter strong {
+    color: var(--olive);
+    font-weight: 500;
+}
+
+.vp-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.vp-gallery-card {
+    display: flex;
+    flex-direction: column;
+    background: #FCFCF9;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.vp-gallery-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #EEF1EA;
+}
+
+.vp-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vp-primary-label,
+.vp-staged-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.vp-primary-label {
+    background: #F8F6EF;
+    color: #8A7958;
+    border: 1px solid rgba(180, 154, 114, 0.45);
+}
+
+.vp-primary-label svg {
+    width: 13px;
+    height: 13px;
+}
+
+.vp-staged-label {
+    background: var(--olive);
+    color: #FFFFFF;
+}
+
+.vp-set-primary,
+.vp-remove-image {
+    position: absolute;
+    top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(30, 38, 28, 0.65);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.vp-set-primary {
+    left: 10px;
+}
+
+.vp-set-primary:hover {
+    background: #B49A72;
+}
+
+.vp-remove-image {
+    right: 10px;
+}
+
+.vp-remove-image:hover {
+    background: #9B4938;
+}
+
+.vp-set-primary svg,
+.vp-remove-image svg {
+    width: 15px;
+    height: 15px;
+}
+
+.vp-gallery-caption {
+    padding: 10px;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+}
+
+.vp-gallery-caption input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #FCFCF9;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--dark);
+    outline: none;
+}
+
+.vp-gallery-caption input:focus {
+    border-color: var(--sage);
+    background: var(--white);
+}
+
+.vp-staged-name {
+    padding: 9px 11px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+}
+
+.vp-gallery-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 36px 20px;
+    margin-bottom: 22px;
+    border: 1px dashed var(--border);
+    border-radius: 7px;
+    background: #FCFCF9;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.vp-gallery-empty svg {
+    width: 30px;
+    height: 30px;
+    color: var(--sage);
+}
+
+.vp-multiple-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 20px;
+    border: 1.5px dashed #C9C7BA;
+    border-radius: 8px;
+    background: #FCFCF9;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.vp-multiple-upload:hover {
+    border-color: var(--olive);
+    background: #F4F5F0;
+}
+
+.vp-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #EEF1EA;
+    color: var(--olive);
+    margin-bottom: 4px;
+}
+
+.vp-upload-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.vp-multiple-upload strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.vp-multiple-upload span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.vp-multiple-upload small {
+    font-size: 11px;
+    color: #999D94;
+}
+
+@media (max-width: 960px) {
+
+    .vp-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .vp-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

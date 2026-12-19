@@ -1,0 +1,932 @@
+/* ===================================
+   ROOM TYPES
+=================================== */
+
+.rt-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    min-height: 44px;
+    border: 1px solid var(--olive);
+    border-radius: 5px;
+    background: var(--olive);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.rt-primary-btn:hover {
+    background: var(--olive-dark);
+}
+
+/* ===================================
+   STATISTICS
+=================================== */
+
+.rt-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.rt-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.rt-stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.rt-stat h2 {
+    font-family: var(--font-heading);
+    font-size: 44px;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.rt-stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.rt-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: #EEF1EA;
+    color: var(--olive);
+    border-radius: 7px;
+}
+
+/* ===================================
+   SEARCH
+=================================== */
+
+.rt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.rt-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 420px;
+    max-width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+}
+
+.rt-search > svg {
+    color: var(--sage);
+}
+
+.rt-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+    padding: 7px 0;
+}
+
+.rt-search button {
+    background: #EEF1EA;
+    color: var(--olive);
+    border: none;
+    padding: 7px 13px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.rt-clear {
+    display: flex;
+    color: var(--muted);
+}
+
+.rt-result-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===================================
+   ROOM TYPE CARDS
+=================================== */
+
+.rt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.rt-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(53, 67, 50, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rt-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(53, 67, 50, 0.08);
+}
+
+.rt-card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #E9ECE3;
+}
+
+.rt-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.rt-card:hover .rt-card-image img {
+    transform: scale(1.04);
+}
+
+.rt-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--sage);
+    font-size: 12px;
+}
+
+.rt-image-placeholder svg {
+    width: 38px;
+    height: 38px;
+}
+
+.rt-unit-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.rt-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 23px;
+}
+
+.rt-card-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: #8A7958;
+    margin-bottom: 8px;
+}
+
+.rt-card-body h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.rt-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 12px 0 16px;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+
+.rt-capacity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.rt-capacity svg {
+    width: 16px;
+    height: 16px;
+    color: var(--sage);
+}
+
+.rt-price {
+    border-top: 1px solid var(--border);
+    padding-top: 17px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.rt-price span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.rt-price h3 {
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* ===================================
+   CARD BUTTONS
+=================================== */
+
+.rt-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rt-edit-btn,
+.rt-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rt-edit-btn {
+    flex: 1;
+    color: var(--olive);
+}
+
+.rt-edit-btn:hover {
+    background: #EEF1EA;
+}
+
+.rt-delete-btn {
+    color: #A66C57;
+}
+
+.rt-delete-btn:hover:not(:disabled) {
+    background: #FBEFEA;
+}
+
+.rt-delete-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.rt-card-actions svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ===================================
+   EMPTY STATE
+=================================== */
+
+.rt-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    padding: 40px 20px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.rt-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #EEF1EA;
+    color: var(--sage);
+    margin-bottom: 20px;
+}
+
+.rt-empty-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.rt-empty h2 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.rt-empty p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 10px 0 24px;
+}
+
+/* ===================================
+   NOTIFICATIONS
+=================================== */
+
+.rt-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.rt-success {
+    background: #E9F0E5;
+    border: 1px solid #CFDDC8;
+    color: #3C6035;
+}
+
+.rt-error {
+    background: #FBEFEA;
+    border: 1px solid #EBD2C8;
+    color: #9B4938;
+}
+
+/* ===================================
+   PAGINATION
+=================================== */
+
+.rt-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rt-pagination a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 12px;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 1250px) {
+
+    .rt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .rt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rt-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rt-search {
+        width: 100%;
+    }
+
+    .rt-stat {
+        padding: 16px;
+    }
+
+    .rt-stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .rt-card-image {
+        height: 240px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .rt-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===================================
+   ADD & EDIT ROOM TYPE FORM
+=================================== */
+
+.rt-form-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.rt-form-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.rt-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.rt-form-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.rt-form-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.rt-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.rt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.rt-field.rt-full {
+    grid-column: 1 / -1;
+}
+
+.rt-field label {
+    color: var(--olive);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.rt-field input,
+.rt-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FCFCF9;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.rt-field input {
+    min-height: 46px;
+}
+
+.rt-field textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.rt-field input:focus,
+.rt-field textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(133,139,118,0.12);
+    background: var(--white);
+}
+
+.rt-field small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Upload Image */
+
+.rt-upload-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    border: 1px dashed #A8B09F;
+    border-radius: 7px;
+    background: #F4F5EF;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.rt-upload-area:hover {
+    border-color: var(--olive);
+    background: #EBEEE6;
+}
+
+.rt-upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.rt-upload-placeholder strong {
+    color: var(--olive);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rt-upload-placeholder span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.rt-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #E4E9DD;
+    color: var(--sage);
+    margin-bottom: 6px;
+}
+
+.rt-upload-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.rt-upload-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rt-upload-area [hidden] {
+    display: none !important;
+}
+
+.rt-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.rt-form-section:focus-within .rt-upload-btn {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.rt-upload-note {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Form Buttons */
+
+.rt-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    color: var(--olive);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rt-secondary-btn:hover {
+    background: #EEF1EA;
+}
+
+.rt-upload-btn {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.rt-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-bottom: 15px;
+}
+
+/* Responsive Form */
+
+@media (max-width: 1100px) {
+
+    .rt-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .rt-form-section {
+        padding: 20px;
+    }
+
+    .rt-form-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .rt-form-heading h2 {
+        font-size: 25px;
+    }
+
+    .rt-upload-area {
+        height: 240px;
+    }
+
+    .rt-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .rt-form-actions > * {
+        flex: 1;
+    }
+
+}
+
+/* ===================================
+   MULTIPLE IMAGE GALLERY
+=================================== */
+
+.rt-gallery-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rt-gallery-counter strong {
+    color: var(--olive);
+    background: #EEF1EA;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.rt-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.rt-gallery-grid:not(:empty) {
+    margin-bottom: 20px;
+}
+
+.rt-gallery-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #EEF1EA;
+}
+
+.rt-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rt-primary-label {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    background: var(--olive);
+    color: var(--white);
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.rt-remove-image {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #A66C57;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rt-remove-image:hover {
+    background: #FBEFEA;
+}
+
+.rt-remove-image svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Multiple Upload Area */
+
+.rt-multiple-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 200px;
+    padding: 25px 15px;
+    border: 1px dashed #A8B09F;
+    border-radius: 7px;
+    background: #F4F5EF;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rt-multiple-upload:hover {
+    background: #EBEEE6;
+    border-color: var(--olive);
+}
+
+.rt-multiple-upload strong {
+    color: var(--olive);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rt-multiple-upload span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rt-multiple-upload small {
+    color: var(--sage);
+    font-size: 10px;
+}
+
+.rt-gallery-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 20px;
+    background: #F4F5EF;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.rt-gallery-info svg {
+    width: 16px;
+    height: 16px;
+    color: var(--sage);
+}
+
+@media (max-width: 480px) {
+
+    .rt-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==================================================
+   SET PRIMARY ROOM IMAGE
+================================================== */
+
+.rt-gallery-item {
+    position: relative;
+}
+
+.rt-gallery-item .rt-set-primary {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    z-index: 5;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: #ffffff;
+    color: #9b865b;
+
+    border: none;
+    border-radius: 50%;
+
+    opacity: 1;
+    visibility: visible;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.rt-set-primary svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.8;
+}
+
+.rt-set-primary:hover {
+    background: #465740;
+    color: #ffffff;
+}

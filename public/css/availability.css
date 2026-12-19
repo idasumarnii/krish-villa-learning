@@ -1,0 +1,705 @@
+/* =========================================
+   AVAILABILITY MANAGEMENT
+========================================= */
+
+/* Primary Button */
+
+.av-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: var(--olive);
+    color: #ffffff;
+    border: 1px solid var(--olive);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.av-primary-btn:hover {
+    background: var(--olive-dark);
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.av-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.av-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.av-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #eef0e9;
+    color: var(--olive);
+}
+
+.av-stat-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.av-icon-green {
+    background: #eaf1e5;
+    color: #64835a;
+}
+
+.av-icon-gold {
+    background: #f5efe3;
+    color: #a68a50;
+}
+
+.av-icon-gray {
+    background: #efefed;
+    color: #858782;
+}
+
+.av-stat-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.av-stat-card h2 {
+    margin: 5px 0;
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--olive);
+}
+
+.av-stat-card small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   CALENDAR PANEL
+========================================= */
+
+.av-calendar-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.av-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+}
+
+.av-calendar-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+.av-calendar-header p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Calendar Navigation */
+
+.av-calendar-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.av-nav-btn,
+.av-today-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--olive);
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.av-nav-btn {
+    width: 38px;
+    padding: 0;
+}
+
+.av-nav-btn:hover,
+.av-today-btn:hover {
+    background: #eef0e9;
+    border-color: var(--sage);
+}
+
+.av-month-form {
+    margin: 0;
+}
+
+.av-month-form input {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--olive);
+    outline: none;
+    cursor: pointer;
+}
+
+.av-month-form input:focus {
+    border-color: var(--sage);
+}
+
+/* Month Heading */
+
+.av-month-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 25px;
+    background: #f8f9f5;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.av-month-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.av-month-heading svg {
+    color: var(--sage);
+}
+
+.av-month-heading h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.av-month-heading > span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================
+   CALENDAR TABLE
+========================================= */
+
+.av-calendar-scroll {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b9bfb1 #f4f5f0;
+}
+
+.av-calendar-scroll::-webkit-scrollbar {
+    height: 9px;
+}
+
+.av-calendar-scroll::-webkit-scrollbar-track {
+    background: #f4f5f0;
+}
+
+.av-calendar-scroll::-webkit-scrollbar-thumb {
+    background: #b9bfb1;
+    border-radius: 10px;
+}
+
+.av-calendar-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.av-calendar-table th,
+.av-calendar-table td {
+    border-right: 1px solid #e9ebe5;
+    border-bottom: 1px solid #e9ebe5;
+}
+
+.av-calendar-table thead th {
+    background: #f6f7f3;
+    height: 65px;
+}
+
+/* Sticky Room Column */
+
+.av-room-column {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    width: 165px;
+    min-width: 165px;
+    max-width: 165px;
+    padding: 15px;
+    background: #ffffff;
+    text-align: left;
+    box-shadow: 3px 0 7px rgba(0, 0, 0, 0.025);
+}
+
+.av-calendar-table thead .av-room-column {
+    z-index: 4;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--olive);
+    background: #f6f7f3;
+}
+
+.av-room-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.av-room-info > strong {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--olive);
+}
+
+.av-room-info > span {
+    font-size: 11px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.av-room-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.av-room-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.av-dot-active {
+    background: #77986a;
+}
+
+.av-dot-maintenance {
+    background: #c49b76;
+}
+
+.av-dot-inactive {
+    background: #a1a1a1;
+}
+
+/* Date Columns */
+
+.av-date-column {
+    width: 58px;
+    min-width: 58px;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.av-day-name {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.av-day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.av-calendar-table th.av-weekend {
+    background: #eeefe9;
+}
+
+.av-calendar-table th.av-current-date {
+    background: #e7ebdf;
+}
+
+.av-current-date .av-day-number {
+    background: var(--olive);
+    color: #ffffff;
+}
+
+/* Calendar Cells */
+
+.av-calendar-cell {
+    height: 88px;
+    padding: 5px;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+.av-cell-available {
+    background: #fcfdfb;
+}
+
+.av-cell-today {
+    background: #f0f4eb;
+}
+
+.av-available-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 50px;
+}
+
+.av-available-cell span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d9dfd3;
+}
+
+/* =========================================
+   RESERVATION BLOCKS
+========================================= */
+
+.av-booking {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 53px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.av-booking:hover {
+    filter: brightness(0.94);
+    transform: translateY(-1px);
+}
+
+.av-booking strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.av-booking small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.av-booking-confirmed {
+    background: #354332;
+    color: #ffffff;
+}
+
+.av-booking-pending {
+    background: #e5d4ad;
+    color: #806637;
+}
+
+.av-booking-checked_in {
+    background: #466982;
+    color: #ffffff;
+}
+
+.av-booking-checked_out {
+    background: #e7e9e3;
+    color: #5b6156;
+    border: 1px solid #d2d6cb;
+}
+
+/* Maintenance & Inactive */
+
+.av-cell-maintenance {
+    background: #f6e9df;
+}
+
+.av-cell-inactive {
+    background: #efefed;
+}
+
+.av-blocked-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+}
+
+.av-cell-maintenance svg {
+    color: #bd9474;
+    width: 15px;
+    height: 15px;
+}
+
+.av-cell-inactive svg {
+    color: #aaaaaa;
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+   CALENDAR LEGEND
+========================================= */
+
+.av-calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 25px;
+}
+
+.av-legend-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.av-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.av-legend-color {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.av-legend-available {
+    background: #ffffff;
+    border: 1px solid #d5dbcf;
+}
+
+.av-legend-pending {
+    background: #e5d4ad;
+}
+
+.av-legend-confirmed {
+    background: #354332;
+}
+
+.av-legend-checked-in {
+    background: #466982;
+}
+
+.av-legend-checked-out {
+    background: #e7e9e3;
+    border: 1px solid #d2d6cb;
+}
+
+.av-legend-maintenance {
+    background: #e6c8b5;
+}
+
+.av-legend-inactive {
+    background: #d4d4d4;
+}
+
+/* =========================================
+   INFORMATION SECTION
+========================================= */
+
+.av-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 22px;
+    background: #eef0e9;
+    border: 1px solid #e2e6db;
+    border-radius: 9px;
+}
+
+.av-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #e1e6da;
+    border-radius: 8px;
+    color: var(--olive);
+}
+
+.av-information h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--olive);
+}
+
+.av-information p {
+    margin: 5px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* Empty State */
+
+.av-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.av-empty svg {
+    width: 40px;
+    height: 40px;
+    color: var(--sage);
+}
+
+.av-empty h3 {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    color: var(--olive);
+    margin: 12px 0 6px;
+}
+
+.av-empty p {
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .av-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .av-calendar-header {
+        padding: 20px;
+    }
+
+    .av-month-heading {
+        padding: 15px 20px;
+    }
+
+    .av-calendar-legend {
+        padding: 20px;
+        gap: 13px;
+    }
+
+    .av-stat-card {
+        padding: 17px;
+    }
+
+    .av-room-column {
+        width: 130px;
+        min-width: 130px;
+        max-width: 130px;
+        padding: 12px;
+    }
+
+    .av-information {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .av-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .av-calendar-navigation {
+        width: 100%;
+    }
+
+    .av-calendar-header h2 {
+        font-size: 25px;
+    }
+
+    .av-month-heading h3 {
+        font-size: 15px;
+    }
+
+    .av-calendar-legend {
+        gap: 12px;
+    }
+
+    .av-legend-title {
+        width: 100%;
+    }
+
+    .av-primary-btn {
+        width: 100%;
+    }
+
+}

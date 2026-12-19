@@ -1,0 +1,858 @@
+/* ===================================
+   FACILITIES MANAGEMENT
+=================================== */
+
+.fc-primary-btn,
+.fc-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid var(--olive);
+    border-radius: 5px;
+    background: var(--olive);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fc-primary-btn:hover {
+    background: var(--olive-dark);
+}
+
+.fc-secondary-btn {
+    background: var(--white);
+    color: var(--olive);
+    border-color: var(--border);
+}
+
+.fc-secondary-btn:hover {
+    background: #EEF1EA;
+}
+
+/* Statistics */
+
+.fc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.fc-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.fc-stat p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fc-stat h2 {
+    margin: 8px 0 0;
+    color: var(--olive);
+    font-family: var(--font-heading);
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.fc-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #EEF1EA;
+    color: var(--olive);
+    border-radius: 7px;
+}
+
+/* Search and Filter */
+
+.fc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fc-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    width: 280px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    color: var(--sage);
+}
+
+.fc-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--dark);
+}
+
+.fc-filter select {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.fc-result {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Facility Cards */
+
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.fc-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.fc-card:hover {
+    border-color: #C4CBBB;
+    box-shadow: 0 5px 18px rgba(53, 67, 50, 0.06);
+}
+
+.fc-card-image {
+    position: relative;
+    height: 220px;
+    background: #EEF1EA;
+    overflow: hidden;
+}
+
+.fc-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fc-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    color: var(--sage);
+    font-size: 12px;
+}
+
+.fc-image-placeholder svg {
+    width: 40px;
+    height: 40px;
+}
+
+.fc-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fc-active {
+    background: #EAF1E7;
+    color: #54734C;
+}
+
+.fc-inactive {
+    background: #F0F0ED;
+    color: #888B83;
+}
+
+.fc-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 23px;
+}
+
+.fc-category {
+    margin: 0 0 8px;
+    color: #8A7958;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.fc-card-body h2 {
+    margin: 0 0 12px;
+    color: var(--olive);
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.fc-description {
+    min-height: 44px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Assigned Rooms */
+
+.fc-assigned {
+    padding: 17px 0;
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+}
+
+.fc-assigned-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fc-assigned-heading svg {
+    width: 16px;
+    height: 16px;
+    color: var(--sage);
+}
+
+.fc-room-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.fc-room-tag {
+    padding: 5px 12px;
+    background: #EEF1EA;
+    color: var(--olive);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fc-general-tag {
+    padding: 5px 10px;
+    background: #F5F1E8;
+    color: #8A7958;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* Card Actions */
+
+.fc-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.fc-card-actions form {
+    margin: 0;
+}
+
+.fc-edit-btn {
+    flex: 1;
+}
+
+.fc-delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    color: #A66C57;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fc-delete-btn:hover {
+    background: #FBEFEA;
+    border-color: #D8B5A7;
+}
+
+.fc-delete-btn svg,
+.fc-edit-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Empty State */
+
+.fc-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    padding: 35px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.fc-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: #EEF1EA;
+    color: var(--sage);
+}
+
+.fc-empty-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.fc-empty h3 {
+    margin: 0 0 10px;
+    color: var(--olive);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.fc-empty p {
+    max-width: 350px;
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Alerts */
+
+.fc-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.fc-success {
+    background: #EAF1E7;
+    color: #54734C;
+}
+
+.fc-error {
+    background: #FBEFEA;
+    color: #A66C57;
+}
+
+.fc-pagination {
+    margin-top: 24px;
+}
+
+/* Responsive */
+
+@media (max-width: 1250px) {
+    .fc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .fc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .fc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fc-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fc-search {
+        width: 100%;
+    }
+}
+
+/* ===================================
+   ADD & EDIT FACILITY
+=================================== */
+
+.fc-form-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.fc-form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.fc-form-section {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.fc-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.fc-form-heading h2 {
+    margin: 0;
+    color: var(--olive);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.fc-form-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fc-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.fc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.fc-field label {
+    color: var(--olive);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.fc-field input,
+.fc-field textarea,
+.fc-field select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FCFCF9;
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.fc-field textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.fc-field input:focus,
+.fc-field textarea:focus,
+.fc-field select:focus {
+    border-color: var(--sage);
+}
+
+.fc-field small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Assign Rooms */
+
+.fc-room-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fc-room-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 78px;
+    padding: 14px;
+    background: #FCFCF9;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fc-room-option:hover {
+    border-color: var(--sage);
+}
+
+.fc-room-option:has(input:checked) {
+    background: #EEF1EA;
+    border-color: var(--sage);
+}
+
+.fc-room-option input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--olive);
+    cursor: pointer;
+}
+
+.fc-room-option-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fc-room-option-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--olive);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fc-room-option-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.fc-room-option > svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--sage);
+}
+
+/* Facility Image Upload */
+
+.fc-upload-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    overflow: hidden;
+    background: #F4F5EF;
+    border: 1px dashed #A8B09F;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.fc-upload-area:hover {
+    border-color: var(--olive);
+}
+
+.fc-upload-area img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fc-upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.fc-upload-placeholder svg {
+    width: 45px;
+    height: 45px;
+    color: var(--sage);
+}
+
+.fc-upload-placeholder strong {
+    color: var(--olive);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.fc-upload-placeholder span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fc-upload-area [hidden] {
+    display: none !important;
+}
+
+.fc-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.fc-upload-btn {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.fc-upload-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Information */
+
+.fc-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 20px;
+    background: #F4F5EF;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.fc-info svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--sage);
+}
+
+/* Form Actions */
+
+.fc-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .fc-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .fc-form-section {
+        padding: 20px;
+    }
+
+    .fc-upload-area {
+        height: 240px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .fc-room-selection {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   ROOM AMENITIES & VILLA SERVICES
+========================================= */
+
+/* Compact facility card */
+.fc-compact-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E4DB;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Hide large facility image */
+.fc-compact-card .fc-card-image {
+    display: none;
+}
+
+/* Compact header */
+.fc-compact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 22px 0;
+}
+
+/* Facility icon */
+.fc-amenity-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEF1EA;
+    color: #354332;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.fc-amenity-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke-width: 1.5;
+}
+
+/* Facility status */
+.fc-compact-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fc-compact-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.fc-compact-status.is-active {
+    background: #E8EFE3;
+    color: #54734C;
+}
+
+.fc-compact-status.is-inactive {
+    background: #F4E8E5;
+    color: #A66C57;
+}
+
+/* Compact card content */
+.fc-compact-card .fc-card-body {
+    padding: 18px 22px 22px;
+}
+
+.fc-compact-card .fc-card-body h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.fc-compact-card .fc-category {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.fc-compact-card .fc-description {
+    min-height: 0;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .fc-compact-header {
+        padding: 18px 18px 0;
+    }
+
+    .fc-compact-card .fc-card-body {
+        padding: 16px 18px 18px;
+    }
+
+    .fc-amenity-icon {
+        width: 46px;
+        height: 46px;
+    }
+}
